@@ -42,7 +42,7 @@ def button_ravno_click():
         label_error = tk.Label(root, text="Введите число!!! ").place(relx=0.35, rely=0.35)
         label_error.place(relx=0.35, rely=0.35)
 
-
+#---
 
 #--------------------строка с просьбой ввести первое число-----------------------------------------
 label_1 = tk.Label(root, text="Введите первое число: ")
