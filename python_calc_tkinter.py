@@ -9,8 +9,19 @@ root = tk.Tk()
 root.title("Calculator")
 root.geometry("400x400")
 
-
-
+#-----------------------------------------команда для -  -------------------------------------------------------
+def button_minus_click():
+    global a,operation
+    try:
+        a=(int(entry.get()))
+        operation = '-'
+        label_1.config(text="")
+        label_2.place(relx=0.35, rely=0.35)
+        entry.delete(0, tk.END)
+    except ValueError:
+        label_1.config(text="")
+        label_error = tk.Label(root, text="Введите число!!! ").place(relx=0.35, rely=0.35)
+        label_error.place(relx=0.35, rely=0.35)
 
 #-----------------------команда для кнопки +  -------------------------
 def button_plus_click():
@@ -23,8 +34,9 @@ def button_plus_click():
         entry.delete(0, tk.END)
     except ValueError:
         label_1.config(text="")
-        label_error = tk.Label(root, text="Введите число!!! ").place(relx=0.35, rely=0.35)
+        label_error = tk.Label(root, text="Введите число!!! ")
         label_error.place(relx=0.35, rely=0.35)
+
 
 #№----------------команда для кнопки =  -------------------------------------
 def button_ravno_click():
@@ -36,6 +48,9 @@ def button_ravno_click():
 
         if(operation=='+'):
             label_result = tk.Label(root, text=f"результат: {a+b}")
+            label_result.place(relx=0.35, rely=0.35)
+        elif (operation == '-'):
+            label_result = tk.Label(root, text=f"результат: {a - b}")
             label_result.place(relx=0.35, rely=0.35)
     except ValueError:
         label_1.config(text="")
@@ -58,6 +73,9 @@ entry.place(relx = 0.5, rely = 0.5, anchor = "center")
 
 button_plus = tk.Button(root, text="+", bg="white", fg="black", command=button_plus_click)
 button_plus.place(relx = 0.3, rely = 0.6, anchor ="center")
+
+button_minus = tk.Button(root, text="-", bg="white", fg="black", command= button_minus_click)
+button_minus.place(relx = 0.4, rely = 0.6, anchor ="center")
 
 button_ravno = tk.Button(root, text="=", bg="white", fg="black", command=button_ravno_click)
 button_ravno.place(relx = 0.7, rely = 0.6, anchor ="center")
